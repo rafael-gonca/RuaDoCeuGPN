@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --bb-primary: #1e6df6;
+  --bb-primary-dark: #0947d7;
+  --bb-brand: #0c29ab;
+  --bb-navy: #091747;
+  --bb-surface-bar: #f1f6ff;
+  --bb-surface-card: #f4f8ff;
+  --bb-border-bar: #c9ddfd;
+  --bb-border-input: #dce5f2;
+  --bb-muted: #6b7b93;
+}
+
+body {
+  background-color: #eef3fa;
+  color: #1c2434;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bb-primary);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .bb-input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--bb-border-input);
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.9rem;
+    background-color: #ffffff;
+    color: #1c2434;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .bb-input::placeholder {
+    color: #9ba8bc;
+  }
+
+  .bb-input:focus {
+    border-color: var(--bb-primary);
+    box-shadow: 0 0 0 3px rgba(30, 109, 246, 0.14);
+    outline: none;
+  }
+
+  textarea.bb-input {
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  .bb-btn-primary {
+    min-height: 44px;
+    background-color: var(--bb-primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-radius: 9999px;
+    padding: 0.65rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+    cursor: pointer;
+  }
+
+  .bb-btn-primary:hover:not(:disabled) {
+    background-color: var(--bb-primary-dark);
+  }
+
+  .bb-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .bb-btn-outline {
+    min-height: 44px;
+    background-color: #ffffff;
+    color: var(--bb-primary);
+    border: 1.5px solid var(--bb-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-radius: 9999px;
+    padding: 0.65rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+  }
+
+  .bb-btn-outline:hover:not(:disabled) {
+    background-color: #f1f6ff;
+  }
+
+  .bb-list-card {
+    background-color: var(--bb-surface-card);
+    border: 1px solid #e3edfd;
+    border-radius: 1rem;
+    padding: 0.875rem 1rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .bb-list-card:hover {
+    background-color: #eaf2ff;
+    border-color: #c9ddfd;
+  }
+
+  .bb-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #3a4a63;
+    margin-bottom: 0.3rem;
+  }
+}
