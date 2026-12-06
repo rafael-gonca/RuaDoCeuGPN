@@ -22,7 +22,8 @@ README.md
 relatorio/
   Relatório - GPN - Rua do Céu.pdf      Relatório completo
 apresentacao/
-  Apresentação - GPN - Rua do Céu.pdf   Slides da apresentação
+  Apresentação - GPN - Rua do Céu.pdf   Slides da apresentação (PDF)
+  Apresentação - GPN - Rua do Céu.pptx  Slides em formato editável
 processos/
   P00/  P00_colaboracao.*               Colaboração geral (Instituto + 5 participantes externos)
   P01/  P01_voluntariado.*              Voluntariado e certidão criminal
