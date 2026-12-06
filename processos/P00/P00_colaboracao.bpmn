@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_P00" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="17.11.1">
+  <bpmn:collaboration id="Collab_P00">
+    <bpmn:participant id="Pool_Cand" name="Candidato / Voluntário" />
+    <bpmn:participant id="Pool_Doa" name="Doador" />
+    <bpmn:participant id="Pool_Inst" name="Instituto Rua do Céu (frente)" processRef="Proc_Pool_Inst" />
+    <bpmn:participant id="Pool_Fam" name="Família / Responsável" />
+    <bpmn:participant id="Pool_AS" name="Assistente social" />
+    <bpmn:participant id="Pool_Cont" name="Contador" />
+    <bpmn:messageFlow id="Msg_Pool_Cand_SP1" name="Solicitação e certidões" sourceRef="Pool_Cand" targetRef="SP1" />
+    <bpmn:messageFlow id="Msg_SP1_Pool_Cand" name="Resultado e avisos" sourceRef="SP1" targetRef="Pool_Cand" />
+    <bpmn:messageFlow id="Msg_Pool_Doa_SP5" name="Doação" sourceRef="Pool_Doa" targetRef="SP5" />
+    <bpmn:messageFlow id="Msg_SP2_Pool_Fam" name="Ficha (em branco ou para correção)" sourceRef="SP2" targetRef="Pool_Fam" />
+    <bpmn:messageFlow id="Msg_Pool_Fam_SP2" name="Ficha preenchida" sourceRef="Pool_Fam" targetRef="SP2" />
+    <bpmn:messageFlow id="Msg_SP5_Pool_Fam" name="Itens do repasse" sourceRef="SP5" targetRef="Pool_Fam" />
+    <bpmn:messageFlow id="Msg_SP5_Pool_AS" name="Pedido de apoio" sourceRef="SP5" targetRef="Pool_AS" />
+    <bpmn:messageFlow id="Msg_Pool_AS_SP5" name="Necessidade identificada" sourceRef="Pool_AS" targetRef="SP5" />
+    <bpmn:messageFlow id="Msg_SP6_Pool_Cont" name="Relatório de prestação de contas" sourceRef="SP6" targetRef="Pool_Cont" />
+    <bpmn:messageFlow id="Msg_Pool_Cont_SP6" name="Correção ou confirmação" sourceRef="Pool_Cont" targetRef="SP6" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_Pool_Inst" isExecutable="false">
+    <bpmn:subProcess id="SP1" name="P01 Voluntariado e certidão criminal" />
+    <bpmn:subProcess id="SP2" name="P02 Cadastro de criança e família" />
+    <bpmn:subProcess id="SP3" name="P03 Planejamento de evento e escalação" />
+    <bpmn:subProcess id="SP4" name="P04 Chamada e comportamento no evento" />
+    <bpmn:subProcess id="SP5" name="P05 Doações e repasse" />
+    <bpmn:subProcess id="SP6" name="P06 Despesas e prestação de contas" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diag_P00">
+    <bpmndi:BPMNPlane id="Plane_P00" bpmnElement="Collab_P00">
+      <bpmndi:BPMNShape id="Pool_Cand_di" bpmnElement="Pool_Cand" isHorizontal="true">
+        <dc:Bounds x="60" y="0" width="640" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Doa_di" bpmnElement="Pool_Doa" isHorizontal="true">
+        <dc:Bounds x="1100" y="0" width="500" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Inst_di" bpmnElement="Pool_Inst" isHorizontal="true">
+        <dc:Bounds x="0" y="230" width="1880" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP1_di" bpmnElement="SP1" isExpanded="false">
+        <dc:Bounds x="90" y="320" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP2_di" bpmnElement="SP2" isExpanded="false">
+        <dc:Bounds x="390" y="320" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP3_di" bpmnElement="SP3" isExpanded="false">
+        <dc:Bounds x="690" y="320" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP4_di" bpmnElement="SP4" isExpanded="false">
+        <dc:Bounds x="970" y="320" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP5_di" bpmnElement="SP5" isExpanded="false">
+        <dc:Bounds x="1250" y="320" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP6_di" bpmnElement="SP6" isExpanded="false">
+        <dc:Bounds x="1550" y="320" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Fam_di" bpmnElement="Pool_Fam" isHorizontal="true">
+        <dc:Bounds x="200" y="640" width="760" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_AS_di" bpmnElement="Pool_AS" isHorizontal="true">
+        <dc:Bounds x="1010" y="640" width="420" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Cont_di" bpmnElement="Pool_Cont" isHorizontal="true">
+        <dc:Bounds x="1480" y="640" width="400" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Msg_Pool_Cand_SP1_di" bpmnElement="Msg_Pool_Cand_SP1">
+        <di:waypoint x="150" y="120" />
+        <di:waypoint x="150" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="40" y="160" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_SP1_Pool_Cand_di" bpmnElement="Msg_SP1_Pool_Cand">
+        <di:waypoint x="220" y="320" />
+        <di:waypoint x="220" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="226" y="160" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_Pool_Doa_SP5_di" bpmnElement="Msg_Pool_Doa_SP5">
+        <di:waypoint x="1340" y="120" />
+        <di:waypoint x="1340" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1346" y="160" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_SP2_Pool_Fam_di" bpmnElement="Msg_SP2_Pool_Fam">
+        <di:waypoint x="450" y="420" />
+        <di:waypoint x="450" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="340" y="560" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_Pool_Fam_SP2_di" bpmnElement="Msg_Pool_Fam_SP2">
+        <di:waypoint x="510" y="640" />
+        <di:waypoint x="510" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="516" y="560" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_SP5_Pool_Fam_di" bpmnElement="Msg_SP5_Pool_Fam">
+        <di:waypoint x="1270" y="420" />
+        <di:waypoint x="1270" y="590" />
+        <di:waypoint x="900" y="590" />
+        <di:waypoint x="900" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1080" y="570" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_SP5_Pool_AS_di" bpmnElement="Msg_SP5_Pool_AS">
+        <di:waypoint x="1330" y="420" />
+        <di:waypoint x="1330" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1210" y="610" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_Pool_AS_SP5_di" bpmnElement="Msg_Pool_AS_SP5">
+        <di:waypoint x="1390" y="640" />
+        <di:waypoint x="1390" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1396" y="530" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_SP6_Pool_Cont_di" bpmnElement="Msg_SP6_Pool_Cont">
+        <di:waypoint x="1610" y="420" />
+        <di:waypoint x="1610" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1500" y="530" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_Pool_Cont_SP6_di" bpmnElement="Msg_Pool_Cont_SP6">
+        <di:waypoint x="1680" y="640" />
+        <di:waypoint x="1680" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1686" y="530" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP5" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP6" />
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

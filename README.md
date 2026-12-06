@@ -1,50 +1,81 @@
-# Instituto Rua do Céu — Sistema de Gestão de Frentes e Voluntariado
+# Instituto Rua do Céu – Sistema orientado a processos de negócio
 
-Aplicação mobile-first desenvolvida para apoiar as frentes do **Instituto Rua do Céu** no Espírito Santo, reunindo cadastro de crianças e familiares, gestão de voluntários e certidões criminais, eventos com pauta e galeria de imagens, controle de doações e estoque, despesas e relatórios financeiros com gráficos e exportação em PDF.
+Trabalho em grupo da disciplina **Gerência de Processos de Negócio** (Bacharelado em Sistemas de Informação, Ifes – Campus Serra).
 
-## Principais Módulos
+## Repositório
 
-- **Autenticação e Perfil (`/login`, `/recuperar-senha`, `/alterar-senha`, `/perfil`)**: Login por e-mail e senha, recuperação/alteração de senha, grade semanal de disponibilidade do voluntário e controle de acesso por perfil e validade da certidão criminal.
-- **Crianças e Famílias (`/criancas`)**: Busca com 5 filtros (nome, sexo, número do calçado, tamanho blusa/vestido e tamanho calça/saia), acompanhamento de visitantes recorrentes e fichas em papel, cadastro guiado em 3 etapas, edição e gestão de familiares vinculados.
-- **Voluntários e Certidões (`/voluntarios`)**: Solicitação em 2 etapas com grade de disponibilidade semanal (Segunda–Domingo), aprovação de solicitações por líderes e controle de certidões negativas criminais (validade de 90 dias).
-- **Doações, Estoque e Repasses (`/doacoes`)**: Controle agregado de estoque em tempo real por item e categoria (`Alimento`, `Vestuário`, `Dinheiro`, `Produto de limpeza`, `Higiene pessoal`, `Brinquedo`, `Outros`), registro sem identificação pessoal do doador, fila de espera FIFO e confirmação de entrega.
-- **Eventos, Pauta e Imagens (`/eventos`)**: Criação e edição de eventos semanais e especiais, escalação de voluntários com verificação de certidão, chamada (pauta) com registro de comportamento/visitantes e galeria de fotos do evento.
-- **Despesas e Relatórios (`/despesas`, `/relatorios`)**: Lançamento e edição de despesas com validação de frente e evento, filtros por ano e frente, gráficos mensais e por categoria, exportação em PDF e acompanhamento do ciclo de prestação de contas.
+- GitHub: <https://github.com/rafael-gonca/RuaDoCeuGPN>
+- Protótipo de interfaces (app publicado): <https://instituto-rua-do-ceu.vercel.app>
 
-## Tecnologias Utilizadas
+## Integrantes
 
-- **Framework**: Next.js 15 (App Router) + React 19 + TypeScript
-- **Estilização**: Tailwind CSS v4 + fonte `Inter` + ícones `lucide-react`
-- **Relatórios PDF**: `jspdf` + `jspdf-autotable`
-- **Testes E2E**: Playwright (`@playwright/test`)
+| Integrante | Processos |
+|---|---|
+| Gabriela Prajo Beretta | A – Pessoas (P01, P02) |
+| Izabelly Cristine Glassiner Coutinho | B – Eventos (P03, P04) |
+| Rafael de Jesus Gonçalves | C – Recursos (P05, P06) |
 
-## Execução Local
+## Conteúdo da entrega
 
-```bash
-npm install
-npm run dev
+```
+README.md
+relatorio/
+  Relatório - GPN - Rua do Céu.pdf      Relatório completo
+apresentacao/
+  Apresentação - GPN - Rua do Céu.pdf   Slides da apresentação
+processos/
+  P00/  P00_colaboracao.*               Colaboração geral (Instituto + 5 participantes externos)
+  P01/  P01_voluntariado.*              Voluntariado e certidão criminal
+  P02/  P02_cadastro_crianca.*          Cadastro de criança e família
+  P03/  P03_planejamento_evento.*       Planejamento de evento e escalação
+  P04/  P04_chamada.*                   Chamada e comportamento no evento
+  P05/  P05_doacoes_repasse.*           Doações e repasse
+  P06/  P06_despesas_prestacao.*        Despesas e prestação de contas
+implementacao/                          Código-fonte do protótipo (Next.js), com README próprio
 ```
 
-Acesse `http://localhost:3000`.
+Cada pasta de processo tem o diagrama em quatro arquivos: `.bpmn` (BPMN 2.0 XML, editável), `.pdf`, `.png` e `.svg`.
 
-## Contas de Demonstração (Senha padrão: `123456`)
+## Como abrir os modelos BPMN
 
-| Perfil | E-mail | Escopo |
+1. Acesse <https://demo.bpmn.io> e clique em **Open** (ou arraste o arquivo `.bpmn` para a página).
+2. Os arquivos também abrem no Camunda Modeler.
+
+## Implementação
+
+O protótipo é uma aplicação web *mobile-first* que implementa as 20 telas descritas na seção 6 do relatório e está publicada em <https://instituto-rua-do-ceu.vercel.app>. O código-fonte está na pasta `implementacao/`, que tem um README próprio com mais detalhes. Os dados são fictícios e ficam salvos no próprio navegador (`localStorage`), sem servidor.
+
+| Módulo | Rotas principais | Processos |
 |---|---|---|
-| Coordenação geral (Tio Cesinha) | `coord@ruadoceu.org.br` | Visão consolidada de todas as frentes |
-| Líder de frente (Deyse Dias · Laranjeiras) | `deyse@ruadoceu.org.br` | Aprovações, eventos, repasses e relatórios |
-| Líder de frente (Marcos Paulo · Carapina) | `marcos@ruadoceu.org.br` | Isolamento por frente (Carapina) |
-| Voluntária ativa (Ana Clara · Laranjeiras) | `ana@ruadoceu.org.br` | Chamada, cadastros, doações e despesas |
-| Voluntário com alerta (Bruno Santana) | `bruno@ruadoceu.org.br` | Alerta preventivo de vencimento da certidão |
-| Voluntário bloqueado (Lucas Rocha) | `lucas@ruadoceu.org.br` | Acesso bloqueado por certidão vencida |
-| Candidato em espera (João Pedro) | `joao@email.com` | Solicitação aguardando aprovação do líder |
+| Acesso e perfil | `/login`, `/recuperar-senha`, `/perfil` | P01 |
+| Voluntários e certidões | `/voluntarios`, `/voluntarios/cadastro`, `/voluntarios/solicitacoes`, `/voluntarios/certidao` | P01 |
+| Crianças e famílias | `/criancas`, `/criancas/cadastro` | P02 |
+| Eventos, escala e chamada | `/eventos`, `/eventos/novo`, `/eventos/[id]`, `/eventos/[id]/escala`, `/eventos/[id]/pauta` | P03, P04 |
+| Doações, estoque e repasse | `/doacoes`, `/doacoes/nova`, `/doacoes/repasse` | P05 |
+| Despesas e relatórios | `/despesas`, `/despesas/nova`, `/relatorios` | P06 |
+| Notificações | `/notificacoes` | P01, P03 |
 
-> Todos os dados iniciais são fictícios para fins de demonstração e persistidos localmente no navegador (`localStorage`).
+**Tecnologias:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, jsPDF para os relatórios em PDF e Playwright para os testes de ponta a ponta.
 
-## Scripts Disponíveis
+### Perfis de demonstração
+
+Não é preciso criar conta: na tela de login, abra **Perfis de demonstração** e clique em **Entrar** no perfil desejado. Para entrar digitando, use o e-mail abaixo e a senha `123456`.
+
+| Perfil | E-mail |
+|---|---|
+| Coordenação geral (Tio Cesinha) | `coord@ruadoceu.org.br` |
+| Líder de frente (Deyse Dias, Laranjeiras) | `deyse@ruadoceu.org.br` |
+| Líder de frente (Marcos Paulo, Carapina) | `marcos@ruadoceu.org.br` |
+| Voluntária ativa (Ana Clara) | `ana@ruadoceu.org.br` |
+| Voluntário com certidão a vencer (Bruno Santana) | `bruno@ruadoceu.org.br` |
+| Voluntário bloqueado por certidão vencida (Lucas Rocha) | `lucas@ruadoceu.org.br` |
+| Candidato aguardando aprovação (João Pedro) | `joao@email.com` |
+
+### Execução local
 
 ```bash
-npm run lint
-npm run build
-npx playwright test
+cd implementacao
+npm install
+npm run dev          
+npx playwright test  
 ```
